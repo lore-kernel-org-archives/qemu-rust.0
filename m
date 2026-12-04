@@ -1,83 +1,83 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512BF606A333
-	for <qemu-rust@archiver.kernel.org>; Fri,  4 Dec 2026 14:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4FF606A330
+	for <qemu-rust@archiver.kernel.org>; Fri,  4 Dec 2026 15:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A/zqdJ97
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NZH6PZxI
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-rust-bounces@nongnu.org>)
-	id 1xZUdZ-0008L4-9L; Fri, 04 Dec 2026 09:51:49 -0500
+	id 1xZUm2-00023C-A7; Fri, 04 Dec 2026 10:00:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xZUdU-0008Eq-BG
- for qemu-rust@nongnu.org; Fri, 04 Dec 2026 09:51:44 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xZUlr-00020K-Hr
+ for qemu-rust@nongnu.org; Fri, 04 Dec 2026 10:00:24 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xZUdQ-00079w-Fr
- for qemu-rust@nongnu.org; Fri, 04 Dec 2026 09:51:42 -0500
+ (Exim 4.90_1) (envelope-from <thuth@redhat.com>) id 1xZUlp-0008LG-FO
+ for qemu-rust@nongnu.org; Fri, 04 Dec 2026 10:00:23 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796395895;
+ s=mimecast20190719; t=1796396419;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
- bh=iTLOmQ5Byxj0qN3cqltkw8rTWuJY3TqWZA2HycYUmo0=;
- b=A/zqdJ97NuIFBhzK3VJJTfAQhDpag5Af+qo0ywa2gwceD/8lSgNr2zezODEcyoTUJeaKL2
- TF8Z/dYItQLwJ5ngHudB3V2Aip9vKppPO3tmhVeT7bCAYm0lZoggAq2ih54UZT1XTYfLad
- S2WYjKp/R6qzhzbh8cwQUb7DTfORAhQ=
+ bh=5TY8qSwBCVSUv1s9XMPLqU8EnvJGS7BSlOuhwz1mpzU=;
+ b=NZH6PZxICq29G2DRC4sQdW+YBMTc4oSap8PsMTwlAh5JSrdw5pgttmWFLOAiKDWaliHX3t
+ RXplH27XVyMtlp0bG6LmUhFs3GGiO9pfmc7uKySPNeqVVyW0mVOdIP+/4k75eDM3dTMPbm
+ GOXnR3tWNv7Uk+9X7CHEOL9pWWptMDE=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-606-ttras1-oPbS1KMSBqVfXCw-1; Fri, 4 Dec 2026 14:51:33 +0000
-X-MC-Unique: ttras1-oPbS1KMSBqVfXCw-1
-X-Mimecast-MFC-AGG-ID: ttras1-oPbS1KMSBqVfXCw_1796395892
-Received: by mail-wr1-f72.google.com with SMTP id
- ffacd0b85a97d-48e0fc747a7so761487f8f.1
- for <qemu-rust@nongnu.org>; Fri, 04 Dec 2026 06:51:32 -0800 (PST)
+ us-mta-669-uwxwXuqUPhKLq1Pcw_DD2A-1; Fri, 4 Dec 2026 15:00:15 +0000
+X-MC-Unique: uwxwXuqUPhKLq1Pcw_DD2A-1
+X-Mimecast-MFC-AGG-ID: uwxwXuqUPhKLq1Pcw_DD2A_1796396414
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-4ad3d35e899so7092395e9.1
+ for <qemu-rust@nongnu.org>; Fri, 04 Dec 2026 07:00:15 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796395892; x=1797000692;
+ d=1e100.net; s=20260707; t=1796396414; x=1797001214;
  h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=iTLOmQ5Byxj0qN3cqltkw8rTWuJY3TqWZA2HycYUmo0=;
- b=cqR8GT1JM4p9712/rJNFfU5BUmHRx3UMVx3nxOnof/Ch+A1m3F4nRBPr6ibcoYhRFU
- alCDip7PpQHvb61RUUJLhqQ52tFPhNQVgRLrNDCXGiVKykBUNjS5wn8E2l0dJS95oME7
- cUHOS4GUdZo4yv1a3hzxZ6Wtc2e5vsVuQgM9mwsclheoUuwVK5cXxYVy/ifUxa0p0e9n
- BqeqneJ4fy6lGLsaVBEzyX5Mz84AMX3msvFl5TCd7LrfFs1TPbj5o2nfb1e6y0cxSpiv
- aBwaixiiIrfT+pjMpnBgw4cg1koV2UQI63XGgT0byl/lVaM1JzBFRFIGf9tgLW2uyOrb
- swxg==
+ bh=5TY8qSwBCVSUv1s9XMPLqU8EnvJGS7BSlOuhwz1mpzU=;
+ b=UzOBgVohZgq6d849OZ0UB5tZTrerzU0EfBA03EpFdhdtWuFDURAA7ZqKKaSbL2mFZ7
+ 3W3sEeUDPHrR7tfZmXLiXf6Y4OGKPgT/Lflp49K6zE8aOIXyopJxPIlUqXTGj8cdI8mP
+ XkrG0Jif1lK4ItdmdErdnROtS40GjmvBmQ4+j0GOagrJzdukZPkHBqVbBLmKrzoON12R
+ t4ohhPDivEfFsrBVHjH8eAGTGLm89zAmsUmM6Y7FSX1F81Y8kgRVFRJ2Eci/uyS7H3Zn
+ 1mr6QC55TCyp+WKuqI+h1cXApsCaceKdn9iU5g7ErZ1XDRCFye3qr3KNV45jIDMgEagQ
+ DgZQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHah6RXzD74bFMpinVvt1WBmx+1GfQRKBpgV+JdziR4mjnDi81rrYa3tcasFgi2Z/UwhxHIcZZX710=@nongnu.org
-X-Gm-Message-State: AB4q+uHDbgIuXJUXMOIyrITj02qXTXZRpz0IC0DMLvuo2pYWz2WLPlEL
- XGBrEtSyTBMvws+2WQFkhKqAhcV4oWNbAc8T1ye9FINQ95GoQOoF0rdPkvEGt3itgQwdbtmwrHB
- AJCBurquz3K1rW+OXxxmxVu9Sg2jO0jucalNtpTr350pkiGnZGCC8pIM=
-X-Gm-Gg: AZFdTZdWW1wKPP66oimtp5N2NQqiQD+3sS4fibeXEMn/EmwF39IRR7b+f56a2OGND6x
- uGih1JS/QxEtmPQAPh1blEGEksm4/NJnnlzztb7bYfeDGxor8BCqKKYM+I2vjDHLZ+3BIBuWiik
- 9xWVumHEdUfmnefFw4enQE9psTawbml01V6GDUyOd/vtMhnqRuMR2sLb5dId7+xEfPFE2WpnSYP
- eZksUsul4homT+4bVEN80iwMHjpiqqcLLSeVBBWo+EHDQDUb/MaC2lRbtjBrbvAPIMtPgr3vLps
- HinarzUFVVN/AroOOaZ+fmO1PDLW+saiNe7ouyIGAg72cPzruj1objbqUhonKR7uHSGDWB8c4Ef
- g/o4RlJZ832sLOH0jpV4C7nED/2sDbLQBM1BKPjnzaEZe
-X-Received: by 2002:a05:6000:22c4:b0:49b:b93d:9631 with SMTP id
- ffacd0b85a97d-4d1ec81deecmr5381362f8f.48.1796395891945; 
- Fri, 04 Dec 2026 06:51:31 -0800 (PST)
-X-Received: by 2002:a05:6000:22c4:b0:49b:b93d:9631 with SMTP id
- ffacd0b85a97d-4d1ec81deecmr5381324f8f.48.1796395891511; 
- Fri, 04 Dec 2026 06:51:31 -0800 (PST)
+ AL+hErH7xaFySsOiFGpJ9shuHK26uOKOimyeULqqoKFUoOkTFbTzaUgxFwOjZqU4tNUOQFltGpZrS1Ms/Uo=@nongnu.org
+X-Gm-Message-State: APuU4Z8U/z6Z/Hj1tdHved2BQL8HntcpaKGoQenQrvcCZKv/nao/N0VS
+ K38vgAYbNDX3G6AiZvuUxJKt3oqGgf7ps9qfM4pk/UVUVW82ff3/oknlq/ZKS80MWlzCPsosJsn
+ GCfMA9v745VQl+zaQaXPHR3e8H8fcBBtPNC8J5vN6DSxw1DJqPeThvME=
+X-Gm-Gg: AZFdTZcDzJACofbG9hcVy9oBYRlI325hJS2h4NXDEF+xvR/j/0nuXmFMqPLs2+1FDzp
+ CLs+bBZ7qmsEokmj3vFwVJPrbw1OgzB1ZqnrtIm+PIwpBMdOptMclDhXaHrPR7w8UwkkiswS98y
+ M30GmB4qs/eKqDP9p/TakaB3zuryu+nDzZ/krcTUJdYL1xE4C1I43X3TFnrYzkgpQGAogTMtfAs
+ tYv7KqLEpelnrUp0faPfk3V1Oi5KMveiLepiyez6YBcgVrQqwPiVX9VZFaYQ1KSwnmmXl07C5s3
+ 5ZRIcqevoNCxcrWlYFqOaFelBcAU6qsXSz/Uo1Gj1dIpNzFze/ZDWzNjFfQfoiYhDafcEmBPoCK
+ 11SSgRPA7LgptafbrNJBx9U+j4bT42wbuwLdeyQt+KsQ=
+X-Received: by 2002:a05:600c:4ed3:b0:4bb:a60a:fc8 with SMTP id
+ 5b1f17b1804b1-4bbeb90c4e5mr47427035e9.35.1796396412714; 
+ Fri, 04 Dec 2026 07:00:12 -0800 (PST)
+X-Received: by 2002:a05:600c:4ed3:b0:4bb:a60a:fc8 with SMTP id
+ 5b1f17b1804b1-4bbeb90c4e5mr47424025e9.35.1796396410693; 
+ Fri, 04 Dec 2026 07:00:10 -0800 (PST)
 Received: from [192.168.0.9] ([47.64.113.95]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ad349sm5415240f8f.16.2026.12.04.06.51.29
+ 5b1f17b1804b1-4bbe0030c6fsm176667225e9.2.2026.12.04.07.00.09
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 04 Dec 2026 06:51:30 -0800 (PST)
-Message-ID: <14288448-7a4f-4369-8a1b-1612c100e6d6@redhat.com>
-Date: Fri, 4 Dec 2026 15:51:29 +0100
+ Fri, 04 Dec 2026 07:00:10 -0800 (PST)
+Message-ID: <41a54b6c-495d-4778-8490-751809f19bf4@redhat.com>
+Date: Fri, 4 Dec 2026 16:00:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] util/qemu-timer: Make timerlist_run_timers() file
- local
+Subject: Re: [PATCH 2/6] util/qemu-timer: Add optional reentrancy guard to the
+ timer API
 To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
 Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
  Fam Zheng <fam@euphon.net>,
@@ -86,7 +86,7 @@ Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
  Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
 References: <20261204131946.2175006-1-peter.maydell@linaro.org>
- <20261204131946.2175006-2-peter.maydell@linaro.org>
+ <20261204131946.2175006-3-peter.maydell@linaro.org>
 From: Thomas Huth <thuth@redhat.com>
 Autocrypt: addr=thuth@redhat.com; keydata=
  xsFNBFH7eUwBEACzyOXKU+5Pcs6wNpKzrlJwzRl3VGZt95VCdb+FgoU9g11m7FWcOafrVRwU
@@ -130,21 +130,21 @@ Autocrypt: addr=thuth@redhat.com; keydata=
  oiT+z+/E59qj/EKfyce3sbC9XLjXv3mHMrq1tKX4G7IJGnS989E/fg6crv6NHae9Ckm7+lSs
  IQu4bBP2GxiRQ+NV3iV/KU3ebMRzqIC//DCOxzQNFNJAKldPe/bKZMCxEqtVoRkuJtNdp/5a
  yXFZ6TfE1hGKrDBYAm4vrnZ4CXFSBDllL59cFFOJCkn4Xboj/aVxxJxF30bn
-In-Reply-To: <20261204131946.2175006-2-peter.maydell@linaro.org>
+In-Reply-To: <20261204131946.2175006-3-peter.maydell@linaro.org>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 8MqScPDL0qInD_dTiKARAN-tN914j88Wk8hmM4THlXo_1796395892
+X-Mimecast-MFC-PROC-ID: U4lKzFTe7bUV2Nii3JobkmBrjXzoyEquUCEryjsWH7c_1796396414
 X-Mimecast-Originator: redhat.com
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=thuth@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=thuth@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -28
 X-Spam_score: -2.9
 X-Spam_bar: --
 X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-rust@nongnu.org
@@ -166,58 +166,168 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Am 04.12.26 um 14:19 schrieb Peter Maydell:
-> The timerlist_run_timers() function is called only from other
-> functions in qemu-timer.c, so it doesn't need to be global.  Make it
-> file-local instead.
+> It's common for devices that use QEMU timers to do things in their
+> timer callbacks that may either directly be a DMA operation, or to
+> call out to other device models (e.g.  by setting an interrupt) that
+> might indirectly trigger a DMA operation.  If the guest can arrange
+> for that DMA operation to be to an address which is in the device's
+> own memory-mapped registers, the device code will be re-entered in a
+> way it doesn't expect.
 > 
+> Our mechanism for avoiding that is the MemReentrancyGuard.  We
+> automatically set that when calling into a device's memory operation
+> read and write functions, and if the device directly uses the QEMUBH
+> API they can ask for the BH callbacks to be guarded (via e.g.
+> aio_bh_new_guarded() or qemu_bh_new_guarded()), but for a timer
+> callback the device has to manually enable its guard.  We did that
+> for the USB XHCI device in commit f91b0544fe1f ("hw/usb/hcd-xhci: Set
+> reentrancy guard in timer functions").
+> 
+> To make it less awkward for devices to enable a reentrancy guard for
+> their timer callbacks, add support for the guard to the QEMU timer
+> API, in the same way that we did for the BH API in commit 9c86c97f12
+> ("async: Add an optional reentrancy guard to the BH API").
+> 
+> In this commit, we add the MemReentrancyGuard pointer to the QEMU
+> timer struct, and if it is set we engage it across the callback.
+> This will do nothing yet because we don't expose any API changes to
+> allow it to be set up when the timer is initialized.
+> 
+> Note that it is OK to write to reentrancy_guard->engaged_in_io even
+> after the callback has returned and potentially might have e.g.
+> deleted a timer, because we are going to require that the guard
+> structure itself remains valid.  The expected guard is the one in the
+> DeviceState struct, and devices shouldn't be deleting themselves in
+> timer callbacks, so this should be OK.  (It's also an implicit
+> requirement for other uses of the reentrancy guard mechanism.)
+> 
+> Cc: qemu-stable@nongnu.org
 > Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
 > ---
->   include/qemu/timer.h | 10 ----------
->   util/qemu-timer.c    | 10 +++++++++-
->   2 files changed, 9 insertions(+), 11 deletions(-)
+>   include/qemu/timer.h |  2 ++
+>   util/qemu-timer.c    | 31 +++++++++++++++++++++++++++++--
+>   util/trace-events    |  3 +++
+>   3 files changed, 34 insertions(+), 2 deletions(-)
 > 
 > diff --git a/include/qemu/timer.h b/include/qemu/timer.h
-> index 9a62ac8cded..8e7c217306b 100644
+> index 8e7c217306b..11bcc3f0d36 100644
 > --- a/include/qemu/timer.h
 > +++ b/include/qemu/timer.h
-> @@ -317,16 +317,6 @@ bool timerlist_expired(QEMUTimerList *timer_list);
->    */
->   int64_t timerlist_deadline_ns(QEMUTimerList *timer_list);
+> @@ -4,6 +4,7 @@
+>   #include "qemu/bitops.h"
+>   #include "qemu/notify.h"
+>   #include "qemu/host-utils.h"
+> +#include "qemu/mem-reentrancy.h"
 >   
-> -/**
-> - * timerlist_run_timers:
-> - * @timer_list: the timer list to use
-> - *
-> - * Call all expired timers associated with the timer list.
-> - *
-> - * Returns: true if any timer expired
-> - */
-> -bool timerlist_run_timers(QEMUTimerList *timer_list);
-> -
->   /**
->    * timerlist_notify:
->    * @timer_list: the timer list to use
+>   #define NANOSECONDS_PER_SECOND 1000000000LL
+>   #define MICROSECONDS_PER_SECOND 1000000LL
+> @@ -88,6 +89,7 @@ struct QEMUTimer {
+>       QEMUTimerCB *cb;
+>       void *opaque;
+>       QEMUTimer *next;
+> +    MemReentrancyGuard *reentrancy_guard;
+>       int attributes;
+>       int scale;
+>   };
 > diff --git a/util/qemu-timer.c b/util/qemu-timer.c
-> index d93a020064f..f7920130854 100644
+> index f7920130854..6658e5e623d 100644
 > --- a/util/qemu-timer.c
 > +++ b/util/qemu-timer.c
-> @@ -515,7 +515,15 @@ bool timer_expired(const QEMUTimer *timer_head, int64_t current_time)
->       return timer_expired_ns(timer_head, current_time * timer_head->scale);
+> @@ -31,6 +31,7 @@
+>   #include "system/replay.h"
+>   #include "system/cpus.h"
+>   #include "hw/core/cpu.h"
+> +#include "trace.h"
+>   
+>   #ifdef CONFIG_POSIX
+>   #include <pthread.h>
+> @@ -362,6 +363,7 @@ void timer_init_full(QEMUTimer *ts,
+>       ts->scale = scale;
+>       ts->attributes = attributes;
+>       ts->expire_time = -1;
+> +    ts->reentrancy_guard = NULL;
 >   }
 >   
-> -bool timerlist_run_timers(QEMUTimerList *timer_list)
-> +/**
-> + * timerlist_run_timers:
-> + * @timer_list: the timer list to use
-> + *
-> + * Call all expired timers associated with the timer list.
-> + *
-> + * Returns: true if any timer expired
-> + */
-> +static bool timerlist_run_timers(QEMUTimerList *timer_list)
->   {
->       QEMUTimer *ts;
->       int64_t current_time;
+>   void timer_deinit(QEMUTimer *ts)
+> @@ -388,11 +390,33 @@ static void timer_del_locked(QEMUTimerList *timer_list, QEMUTimer *ts)
+>       }
+>   }
+>   
+> +static void timer_run_callback(QEMUTimerCB *cb, void *opaque,
+> +                               MemReentrancyGuard *reentrancy_guard)
 
+Would it make sense to pass one single "QEMUTimer *" as parameter to this 
+function instead of the three parameters? I think all callers should have 
+the "QEMUTimer *", so IMHO this would be nicer.
+
+Anyway, either way:
 Reviewed-by: Thomas Huth <thuth@redhat.com>
+
+
+> +{
+> +    /* Run the timer cb, optionally with a reentrancy guard engaged. */
+> +    bool last_engaged_in_io = false;
+> +
+> +    if (reentrancy_guard) {
+> +        last_engaged_in_io = reentrancy_guard->engaged_in_io;
+> +        if (last_engaged_in_io) {
+> +            trace_reentrant_timer(cb, opaque);
+> +        }
+> +
+> +        reentrancy_guard->engaged_in_io = true;
+> +    }
+> +
+> +    cb(opaque);
+> +
+> +    if (reentrancy_guard) {
+> +        reentrancy_guard->engaged_in_io = last_engaged_in_io;
+> +    }
+> +}
+> +
+>   static void timer_fire(CPUState *cpu, run_on_cpu_data data)
+>   {
+>       QEMUTimer *t = data.host_ptr;
+>   
+> -    t->cb(t->opaque);
+> +    timer_run_callback(t->cb, t->opaque, t->reentrancy_guard);
+>   }
+>   
+>   static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
+> @@ -571,6 +595,8 @@ static bool timerlist_run_timers(QEMUTimerList *timer_list)
+>       current_time = qemu_clock_get_ns(timer_list->clock->type);
+>       qemu_mutex_lock(&timer_list->active_timers_lock);
+>       while ((ts = timer_list->active_timers)) {
+> +        MemReentrancyGuard *reentrancy_guard;
+> +
+>           if (!timer_expired_ns(ts, current_time)) {
+>               /* No expired timers left.  The checkpoint can be skipped
+>                * if no timers fired or they were all external.
+> @@ -595,10 +621,11 @@ static bool timerlist_run_timers(QEMUTimerList *timer_list)
+>           ts->expire_time = -1;
+>           cb = ts->cb;
+>           opaque = ts->opaque;
+> +        reentrancy_guard = ts->reentrancy_guard;
+>   
+>           /* run the callback (the timer list can be modified) */
+>           qemu_mutex_unlock(&timer_list->active_timers_lock);
+> -        cb(opaque);
+> +        timer_run_callback(cb, opaque, reentrancy_guard);
+>           qemu_mutex_lock(&timer_list->active_timers_lock);
+>   
+>           progress = true;
+> diff --git a/util/trace-events b/util/trace-events
+> index df549646d12..45763bca80f 100644
+> --- a/util/trace-events
+> +++ b/util/trace-events
+> @@ -85,6 +85,9 @@ qemu_mutex_lock(void *mutex, const char *file, const int line) "waiting on mutex
+>   qemu_mutex_locked(void *mutex, const char *file, const int line) "taken mutex %p (%s:%d)"
+>   qemu_mutex_unlock(void *mutex, const char *file, const int line) "released mutex %p (%s:%d)"
+>   
+> +# qemu-timer.c
+> +reentrant_timer(void *cb, void *opaque) "timer callback %p opaque %p"
+> +
+>   # vfio-helpers.c
+>   qemu_vfio_dma_reset_temporary(void *s) "s %p"
+>   qemu_vfio_ram_block_added(void *s, void *p, size_t size) "s %p host %p size 0x%zx"
+
 
