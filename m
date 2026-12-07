@@ -1,104 +1,84 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED691606A32F
-	for <qemu-rust@archiver.kernel.org>; Sat,  5 Dec 2026 09:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFF4606E4A3
+	for <qemu-rust@archiver.kernel.org>; Mon,  7 Dec 2026 16:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zdxwto7T
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g9WKDq6R
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-rust-bounces@nongnu.org>)
-	id 1xZmTQ-0003It-3R; Sat, 05 Dec 2026 04:54:32 -0500
+	id 1xabJV-0000Va-Kt; Mon, 07 Dec 2026 11:11:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZmTP-0003Id-Cz
- for qemu-rust@nongnu.org; Sat, 05 Dec 2026 04:54:31 -0500
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <manos.pitsidianakis@linaro.org>)
- id 1xZmTN-00006i-6w
- for qemu-rust@nongnu.org; Sat, 05 Dec 2026 04:54:30 -0500
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-4bb666304fdso23808875e9.0
- for <qemu-rust@nongnu.org>; Sat, 05 Dec 2026 01:54:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796464467; x=1797069267; darn=nongnu.org;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=5/Hg5LYn3U7ejzWrGhVEvs3mLQXqrlA+YaPN6/ffMgY=;
- b=zdxwto7Tlnkp7ZOT+DkUhEDVVr8gM7BPve98vE1gC9WdtNXm9lB6TobvVvAuY0jl2v
- 9fG91ZfvFtuRCmvax9cnwJ29ibOFgvTWAVnL4oeNlhFjRYUHQxxugdtQDzJWjk8m938N
- 5oXu1y539AbFsn/NYNL5Lr9vAha300VJXjOcg6vxzA6avGlPfFPRWV3pZfOZMPIeX2zV
- iT0+9/Jl2/X5XpoIUTlC2O6WNNpRKymv22AMMWDvtDkwH+LBUFax5WMTepDFCUVEfq+L
- fUuk9H7ja9AUSnNoD/HbBMBC8UJXKOnldc5xLD48AEKpQb6mxcB+SeRXHv5Mcpxkr8Sd
- PwdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796464467; x=1797069267;
- h=content-type:content-transfer-encoding:mime-version:message-id
- :in-reply-to:references:user-agent:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=5/Hg5LYn3U7ejzWrGhVEvs3mLQXqrlA+YaPN6/ffMgY=;
- b=1pdKeqNzkxD6cIYL6UezekDWWt3CD3SHBbmw0aMxhY46lWKw7+LtH1gPIJbOpyqCdn
- Q+k7kBhJg+Z+cxMcnrgNwJPDuf4BeqvckyjJqlJ1TpXVS1Zdhs6UUNlzo3WW0dGnYdkP
- oQNpg+k0jLSwpVSX9QZyc9Xka44WcRcAhX3XPo0Qd/Yrs4EcxEhV0qfzrwwerrjPUgnD
- Rmcz9KfiNPI7tiNX7gZ7xL3oPEwiLVV0eddId7AAmop+qG9ctpMyA+v1k0J2kAyTSsNc
- Wga0wUBSptNSAYoHrluxO44sNbDSYnRPh2EXTG3lZ5ydKVkx/4NW79DDhkhcO8bNAeez
- D+Tg==
-X-Forwarded-Encrypted: i=1;
- AL+hErESdscBBv+12/XfKNtc/bgLabGYBn69U2sPtyNElEhU6ulT7ILKh8k6MqUhM0KqUTXJwSVfzO64Tsw=@nongnu.org
-X-Gm-Message-State: APuU4Z/WGZUMiAltp2479g4Ytmp6r4zRboalKOMdY8o0aeWXO5yUbrAr
- qHy2lKpYoulv+kxy9A3xvcS/MMzf0p8t3A7Ksfo5r5oG2wjUjzJiDHp2etkEj6jYUqg=
-X-Gm-Gg: AZFdTZdrPUsBWaBR0cnB0FVkpwy+HxLsQrQ6og82k2KihwS67a485CieaOgViMZLI6j
- zMXVH5gy4fHIZn0M7MqRU1wB+Po3miGOjiFuY1YqI+6ySKMmTzFUelMsO+L1AHs27Z+pONyHK7p
- sIwi76USCvDyoOwbA9/RYH6FYtARDUa1m63cur3FGTgt2Ujsl0PsJyli8MH4SkjS85I+6mlVd4f
- M0SwdbANWuIapVTCQDzUz78b+g4UYX+5S681SH3JP81CjRMp21rS2rzgUttpZk6jJBXBi3FQBqg
- VlKRCQRaxImGjQNIVvR8M0lKi4NVIY+NN5rrsBvkeAjaT+W8/kx4GKZelS5Dco9Wp/8936eqxkT
- mgt7StBHcWhGbPEWG3vyTxrkbdhScl71q68ElluaXRM4rgaa9YpIIGkrweHlCNN9TuaskGdj2Ba
- LVCN4aLQHeF8I2oGht40WQBdLsXXI5NAZIH5Xqjy6cnU5fGWiJVCjjO30UHLW1HsH26hN1A4llC
- 5rYgf5+fEwQTZR1faomtSO2MfEEQF5OU+L11t4R6Iw/gj5rFXFp4OgbmilEiqeJ+V0Tqwuc3Fnr
- t6ei7kmXeM6Wq5drW9f3r9iK31FDSoWe0g/5VoKOxXhKZZtRajx80mgcqvXIpVH3h6J7RcWmzee
- I20oyZPy94LfPcQdsDE4EY5aAoOS1m6n7phT8u15sGi0cj+3aWiyIGOwT0SorVeBPDiCJTcscdg
- KV5fOaxLXBVcldTJGeM4mFhalTH4hXrYibBCdcKXpe1/g2jYVSFPsrjqYkXtdMyTrioX36
-X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id
- 5b1f17b1804b1-4bbe19f3dbamr122560035e9.14.1796464466864; 
- Sat, 05 Dec 2026 01:54:26 -0800 (PST)
-Received: from meli-email.org (athedsl-4431069.home.otenet.gr.
- [79.129.140.205]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17435dbccsm10839395f8f.47.2026.12.05.01.54.26
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Sat, 05 Dec 2026 01:54:26 -0800 (PST)
-Date: Sat, 05 Dec 2026 11:53:58 +0200
-From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-To: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org
-Cc: Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
- Fam Zheng <fam@euphon.net>,
+ (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
+ id 1xabJT-0000V2-PI
+ for qemu-rust@nongnu.org; Mon, 07 Dec 2026 11:11:39 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <stefanha@redhat.com>)
+ id 1xabJR-0005Pb-KU
+ for qemu-rust@nongnu.org; Mon, 07 Dec 2026 11:11:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796659894;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=Z12bxwz7COZH47YSq3aww7qffoGrwPn+BGEpUMUvvc8=;
+ b=g9WKDq6Rg2/+7LfScTRvqtrwyTpHoByELkkLYWXgQgBZDGa4yYIU70dIJ0PmjwBJW+yRp4
+ Jq+i/Le1Nd53qQc0732luzdMLXjgq3thbPkyJILJQI4zGgZJleDXBGZrIqGGMQcxuXpWjR
+ bZtfTfoBTUmmDu4I2bpn66LvjG2ocac=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-271-hv2C5CVWNMG25kXl52m20A-1; Mon,
+ 7 Dec 2026 16:11:30 +0000
+X-MC-Unique: hv2C5CVWNMG25kXl52m20A-1
+X-Mimecast-MFC-AGG-ID: hv2C5CVWNMG25kXl52m20A_1796659887
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8BB7C1977518; Mon,  7 Dec 2026 16:11:27 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com
+ [10.4.224.30])
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 4C7B31955D9D; Mon,  7 Dec 2026 16:11:26 +0000 (UTC)
+Date: Mon, 7 Dec 2026 11:11:24 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Peter Maydell <peter.maydell@linaro.org>, qemu-devel@nongnu.org,
+ Jason Wang <jasowangio@gmail.com>, Fam Zheng <fam@euphon.net>,
  Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
- Marc-Andr=?UTF-8?B?w6k=?= Lureau <marcandre.lureau@redhat.com>,
+ =?iso-8859-1?Q?Marc-Andr=E9?= Lureau <marcandre.lureau@redhat.com>,
  Samuel Thibault <samuel.thibault@ens-lyon.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Huth <thuth@redhat.com>,
- qemu-rust@nongnu.org
-Subject: Re: [PATCH 6/6] hw/net/pcnet: Use timer_new_ns_guarded()
-User-Agent: meli/0.9.0
+ Paolo Bonzini <pbonzini@redhat.com>, qemu-rust@nongnu.org
+Subject: Re: [PATCH 0/6] util/qemu-timer: Support reentrancy guard and use in
+ pcnet, hcd-xhci
+Message-ID: <20261207161124.GA26765@shajnocz.csb>
 References: <20261204131946.2175006-1-peter.maydell@linaro.org>
- <20261204131946.2175006-7-peter.maydell@linaro.org>
-In-Reply-To: <20261204131946.2175006-7-peter.maydell@linaro.org>
-Message-ID: <tpkgup.1ftj8jmj3vyiz@linaro.org>
+ <aee58a6e-1dbc-4265-9697-8248f062a598@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Received-SPF: pass client-ip=2a00:1450:4864:20::32e;
- envelope-from=manos.pitsidianakis@linaro.org; helo=mail-wm1-x32e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <aee58a6e-1dbc-4265-9697-8248f062a598@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: n9cj6plOeZ0YYotiJvtH3JvbMCv9n8G8cj4QJeogrPA_1796659887
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=stefanha@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: 3
+X-Spam_score: 0.3
+X-Spam_bar: /
+X-Spam_report: (0.3 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-rust@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -110,47 +90,42 @@ List-Help: <mailto:qemu-rust-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-rust>,
  <mailto:qemu-rust-request@nongnu.org?subject=subscribe>
 Sender: qemu-rust-bounces+qemu-rust=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026 15:19, Peter Maydell <peter.maydell@linaro.org> wrote:
->The pcnet device performs DMA from a QEMU timer callback.  To avoid
->the possibility of re-entrancy to the device if the guest arranges
->for this DMA to hit the device's own memory-mapped registers, use
->timer_new_ns_guarded() to enable the reentrancy guard while the timer
->callback is executing.
->
->Cc: qemu-stable@nongnu.org
->Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4748
->Signed-off-by: Peter Maydell <peter.maydell@linaro.org>
->---
+On Fri, Dec 04, 2026 at 04:32:56PM +0100, Thomas Huth wrote:
+> Am 04.12.26 um 14:19 schrieb Peter Maydell:
+> > Side question that I thought of while doing this: should the code that
+> > enables a reentrancy guard take a QOM reference on the device while it
+> > holds the guard? This timer code, like the AIO code, imposes an
+> > implicit requirement that the AIO BH or timer callback doesn't
+> > actually free the device (since it holds a pointer to the
+> > MemReentrancyGuard across the callback call).  That seems reasonable,
+> > but maybe holding a ref would be more bulletproof?
+> I'd say, let's start small, just with what is done in this patch series. If
+> we later get bug reports that we can fix with additional QOM references, we
+> still can add it easily on top since we now have everything properly wrapper
+> in the timer API.
 
-Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Merging this patch potentially introduces a new use-after-free when the
+MemReentrancyGuard is written after the callback has already deleted the
+DeviceState. It is not safe to merge this until that issue is solved.
 
-> hw/net/pcnet.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
->
->diff --git a/hw/net/pcnet.c b/hw/net/pcnet.c
->index 0bd7d4314e7..cdbd5372d87 100644
->--- a/hw/net/pcnet.c
->+++ b/hw/net/pcnet.c
->@@ -1706,7 +1706,9 @@ void pcnet_common_init(DeviceState *dev, PCNetState *s, NetClientInfo *info)
->     int i;
->     uint16_t checksum;
-> 
->-    s->poll_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, pcnet_poll_timer, s);
->+    s->poll_timer = timer_new_ns_guarded(QEMU_CLOCK_VIRTUAL,
->+                                         pcnet_poll_timer, s,
->+                                         &dev->mem_reentrancy_guard);
-> 
->     qemu_macaddr_default_if_unset(&s->conf.macaddr);
->     s->nic = qemu_new_nic(info, &s->conf, object_get_typename(OBJECT(dev)),
->-- 
->2.43.0
->
+One scenario is that a malicious guest arranges for the timer callback
+to DMA to shpc_write() or PCIe ECAM rp_write_config(). Those functions
+can call object_unparent() with our DeviceState. When the
+MemReentrancyGuard is assigned after the callback, that's a
+use-after-free. I don't have a proof-of-concept but I think this patch
+series should be designed in a way to rule out this class of bugs.
+
+(By the way, aio_bh_call() needs to be protected too.)
+
+Holding a reference to the DeviceState sounds like a good idea to me.
+
+Stefan
+
 
